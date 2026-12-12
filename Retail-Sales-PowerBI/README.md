@@ -1,88 +1,91 @@
 
 # Retail Sales Dashboard
 
-An interactive Power BI report for exploring commercial performance across time, product categories, customers, payment methods, regions, and stores. The report is organized into three pages: **Executive Commercial Overview**, **Customer Behavior**, and **Regional & Store Performance**.
+An interactive Power BI report for exploring commercial performance across time, products, customers, regions, and stores. The report has three pages: **Executive Commercial Overview**, **Customer Behavior**, and **Regional & Store Performance**.
 
 ## Project overview
 
-The dashboard brings together headline performance measures and drill-down views to help users explore how revenue and profit vary across periods, products, customer segments, and locations. Year, region, and product category slicers are available across report pages.
+The dashboard combines headline revenue and profit measures with breakdowns by month, product category, product, customer segments, payment method, region, city, and store. Slicers let users filter by year, region, and category.
 
 ## Business problem and objective
 
-Retail decision-makers need a shared view of sales performance and customer and store behavior. This report is designed to help users:
+Retail decision-makers need a consistent view of sales and profitability across products, customers, and locations. This report is designed to help users:
 
-- Track revenue, profit, profit margin, transaction volume, and average transaction value.
-- Compare monthly revenue with the prior year.
-- Review category and product performance.
-- Explore customer behavior by age group, gender, and payment method.
-- Compare performance across regions, cities, and stores, including the relationship between discounts and margin.
+- Monitor revenue, profit, profit margin, transaction count, and average transaction value.
+- Compare monthly revenue with prior-year revenue.
+- Identify categories and products with high revenue or profit.
+- Explore customer revenue and transaction patterns by demographic and payment segments.
+- Compare store and regional performance and review discount levels alongside margin.
 
 ## Tools and technologies
 
-- **Microsoft Power BI** for the report, interactive visuals, and data model
-- **Power Query / Power BI data model** for data preparation and relationships (the PBIX metadata indicates a model; detailed transformation steps are not documented in the file)
-- **DAX measures** for the displayed KPIs (the report references measures including Total Revenue, Total Profit, Profit Margin, Total Transactions, PY Revenue, Average Discount, and Average Transaction Value)
+- **Microsoft Power BI** for the report, interactive visuals, and semantic model
+- **Power Query / Power BI data model** for data preparation and relationships (the PBIX does not document detailed transformation steps)
+- **DAX measures** referenced in the dashboard, including Total Revenue, Total Profit, Profit Margin, Total Transactions, Average Transaction Value, PY Revenue, and Average Discount
 
 ## Dataset description
 
-The PBIX contains a data model with tables named `Transactions`, `Products`, `Customers`, `Stores`, `Date`, and `Measures (2)`. The report uses fields that indicate the following data domains:
+The PBIX model contains a `Transactions` table related to `Customers`, `Products`, `Stores`, and `Date`, plus a `Measures (2)` table for report calculations.
 
-| Model table | Fields used in the report | Role in the analysis |
-| --- | --- | --- |
-| `Transactions` | `PaymentMethod` and transaction measures | Transaction activity, payment methods, revenue, and discounts |
-| `Products` | `Category`, `SubCategory`, `ProductName` | Product and category analysis |
-| `Customers` | `FullName`, `City`, `Age Group`, `Gender` | Customer segmentation and high-value customer views |
-| `Stores` | `Region`, `StoreName`, `City` | Geographic and store performance |
-| `Date` | `Year`, `Month-Year` | Time filtering and monthly comparisons |
-| `Measures (2)` | Revenue, profit, margin, transactions, average transaction value, prior-year revenue, average discount | Report calculations and KPI values |
+| Model table | Role in the report |
+| --- | --- |
+| `Transactions` | Transaction-level revenue, profit, discount, and payment method fields |
+| `Products` | Product, subcategory, and category analysis |
+| `Customers` | Customer, age group, gender, city, and high-value customer views |
+| `Stores` | Store, city, and regional performance |
+| `Date` | Year and month-year reporting for monthly and prior-year comparisons |
+| `Measures (2)` | Revenue, profit, margin, transaction, average transaction value, prior-year revenue, and discount measures |
 
-The PBIX does not make the original data source, full field definitions, refresh process, or measure formulas clear from its report metadata. Confirm those details in Power BI Desktop before republishing or using the figures for business decisions. The underlying data's units and currency are also not documented here.
+The model shows many-to-one relationships from Transactions to Customers, Products, Stores, and Date. The PBIX does not clearly document the original data source, full field definitions, refresh process, or DAX formulas. The visuals use `$` labels, but verify the actual currency and measure definitions in Power BI Desktop before publishing results.
 
 ## Step-by-step methodology
 
-1. **Load the PBIX in Power BI Desktop** and confirm that its data connections are available and refreshed.
-2. **Review the model** and validate table relationships, date coverage, field definitions, and the DAX formulas for the displayed measures.
-3. **Use the Executive Commercial Overview page** to review headline KPIs, monthly revenue versus prior year, category sales and profit, and the top 10 products by revenue.
-4. **Use the Customer Behavior page** to compare revenue by age group and gender, inspect high-value customers, explore category preference by age, and review revenue by payment method.
-5. **Use the Regional & Store Performance page** to compare store and regional KPIs, review city-level sales, and explore discount versus margin patterns by subcategory.
-6. **Apply the year, region, and category slicers** to focus the visuals on the desired time period or business segment.
-7. **Validate observations against the source data** and the measure definitions before drawing conclusions.
+1. **Open the PBIX in Power BI Desktop** and confirm that the data model and report visuals load.
+2. **Review the model** and confirm the relationships between Transactions and the customer, product, store, and date tables.
+3. **Check the Executive Commercial Overview KPIs** for revenue, profit, profit margin, transaction count, and average transaction value.
+4. **Review the time-series chart** comparing monthly revenue with prior-year revenue across the displayed date range.
+5. **Compare categories and products** using the category revenue/profit chart and the top 10 products by revenue.
+6. **Explore Customer Behavior** by age group, gender, payment method, category preferences, and high-value customer table.
+7. **Review Regional & Store Performance** by region, store, city, and the discount-versus-margin visual.
+8. **Use the year, region, and category slicers** to focus comparisons on the relevant period or segment.
+9. **Validate calculations and filter context** before quoting any value or drawing a business conclusion.
 
 ## Key findings and insights
 
-The report is structured to investigate these commercial questions:
+The following values are visible in the live dashboard's Executive Commercial Overview with the current report selections. Currency is shown as `$` in the report; the underlying currency definition is not documented.
 
-- How monthly revenue compares with prior-year revenue.
-- Which categories and products contribute the most revenue and profit.
-- How customer revenue varies by age group, gender, and payment method.
-- Which customers and stores rank highly on revenue, transactions, and margin.
-- Whether average discount levels are associated with changes in profit margin across product subcategories.
+- **Headline performance:** total revenue is **$14.30M**, total profit is **$3.83M**, displayed profit margin is **26.75%**, average transaction value is **$2.86K**, and transaction count is displayed as **5K**.
+- **Category revenue:** Electronics leads at approximately **$6.32M**, Fashion follows at **$6.23M**, and Groceries is **$1.75M**.
+- **Category profit:** Fashion has the highest displayed category profit at approximately **$1.66M**, slightly above Electronics at **$1.63M**. Groceries shows approximately **$0.53M**.
+- **Top product:** Book Television leads the top 10 products by revenue at approximately **$605.0K**, followed by And Footwear at **$585.6K** and Set Dairy at **$573.8K**.
+- **Monthly comparison:** the revenue-versus-prior-year chart covers **September 2023 through September 2025**. The accessible chart value for September 2023 is **$380,992.28**; the dashboard also provides a prior-year revenue series for comparison.
 
-The PBIX file's report layout confirms that these views and measures are present, but it does not provide a reliable, readable snapshot of the underlying KPI results here. Therefore, no specific category, customer, region, month, or store is claimed as the top performer in this README. Open the report in Power BI Desktop, refresh the data, and review the visuals to document quantified findings.
+The other report pages provide customer and store/region comparisons, including age and gender, payment method, high-value customers, store scorecards, geographic sales, and discount versus margin. This README does not state a top customer, region, or store because those page-level values were not available in the live overview reading.
 
 ## Conclusion and recommendations
 
-This dashboard provides a useful structure for reviewing commercial performance from executive, customer, and regional perspectives. Its main value is enabling interactive comparisons across the available dates, regions, and product categories.
+The overview shows a $14.30M revenue total and $3.83M profit, with Electronics and Fashion contributing most of the displayed category revenue. Fashion has slightly higher total profit than Electronics despite slightly lower revenue. The top product list is led by Book Television. These results are useful for directing further analysis, but their meaning depends on the source data, date coverage, filter selections, and measure definitions.
 
 Recommended next steps:
 
-- Verify the data source, refresh status, date range, units, and currency.
-- Document and validate the DAX definitions for profit margin, prior-year revenue, and average transaction value.
-- Capture a few quantified findings after refreshing the report, including the time period and slicer selections used.
-- Investigate discount and margin patterns alongside product mix and store context before recommending discount changes.
+- Verify the data source, currency, refresh date, date range, and DAX definitions for revenue, profit, profit margin, and average transaction value.
+- Compare category profit margins and transaction volumes alongside total revenue to understand differences in profitability.
+- Review the customer and store pages under documented slicer selections before adding segment leaders to the README.
+- Investigate discount and margin patterns alongside product mix and store context before making pricing recommendations.
+- Capture a refresh date and filter context when reporting dashboard figures.
 
 ## Requirements
 
 - Microsoft Power BI Desktop to open and interact with the `.pbix` file
-- Access to the source data or data connections used by the report
+- Access to any source data or connections required to refresh the model
 
 ## Open the dashboard
 
 1. Clone or download the repository containing the PBIX.
 2. Open `Priya Singh_Retail_Sales_Dashboard.pbix` in Power BI Desktop.
-3. If prompted, configure credentials or paths for the data sources.
-4. Refresh the model and verify that the report visuals load.
-5. Navigate between the three report pages and use the slicers to explore the data.
+3. Configure data source credentials or paths if prompted.
+4. Refresh the model and verify that all visuals load.
+5. Navigate between the three report pages and use the year, region, and category slicers to explore the data.
 
 ## Repository contents
 
@@ -91,3 +94,7 @@ Recommended next steps:
 ├── Priya Singh_Retail_Sales_Dashboard.pbix
 └── README.md
 ```
+
+
+
+
